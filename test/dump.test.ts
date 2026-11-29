@@ -173,6 +173,50 @@ describe('dump', () => {
     );
   });
 
+  it('should reject circular references with a clear error', () => {
+    const obj: Record<string, unknown> = { a: 1 };
+    obj.self = obj;
+    expect(() => dump(obj)).toThrow('Cannot dump a circular reference');
+
+    const arr: unknown[] = [1];
+    arr.push(arr);
+    expect(() => dump({ arr })).toThrow('Cannot dump a circular reference');
+  });
+
+  it('should still dump the same object reached through two keys', () => {
+    const shared = { x: 1 };
+    expect(load(dump({ a: shared, b: [shared] }))).toEqual({
+      a: { x: 1 },
+      b: [{ x: 1 }],
+    });
+  });
+
+  it('should report nesting too deep for the stack as a dump error', () => {
+    let obj: Record<string, unknown> = { val: 1 };
+    for (let i = 0; i < 100_000; i++) obj = { a: obj };
+    let arr: unknown = [1];
+    for (let i = 0; i < 100_000; i++) arr = [arr];
+    for (const input of [obj, { x: arr }]) {
+      let thrown: unknown;
+      try {
+        dump(input);
+      } catch (error) {
+        thrown = error;
+      }
+      expect(thrown).toBeInstanceOf(Error);
+      expect(thrown).not.toBeInstanceOf(RangeError);
+      expect((thrown as Error).message).toBe(
+        'Cannot dump: nesting is too deep'
+      );
+    }
+  });
+
+  it('should keep dumping deep nesting the stack can handle', () => {
+    let obj: Record<string, unknown> = { val: 1 };
+    for (let i = 0; i < 500; i++) obj = { a: obj };
+    expect(() => dump(obj)).not.toThrow();
+  });
+
   it('should throw when called with a non-plain-object input', () => {
     expect(() =>
       dump('not an object' as unknown as Record<string, unknown>)

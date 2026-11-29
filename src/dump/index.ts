@@ -10,8 +10,17 @@ export function dump(
   if (!isPlainObject(obj)) {
     throw new Error('dump requires a plain object (TOML table) as input');
   }
-  const sanitized = sanitize(obj, options) as {
-    [key: string]: SanitizedValue;
-  };
-  return generateBase(sanitized, options);
+  try {
+    const sanitized = sanitize(obj, options) as {
+      [key: string]: SanitizedValue;
+    };
+    return generateBase(sanitized, options);
+  } catch (error) {
+    // Both passes recurse once per level of nesting. Report native stack
+    // exhaustion as an ordinary dump error, as load() does for parsing.
+    if (error instanceof RangeError && /call stack/i.test(error.message)) {
+      throw new Error('Cannot dump: nesting is too deep');
+    }
+    throw error;
+  }
 }
