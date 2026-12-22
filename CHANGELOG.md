@@ -9,7 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `dump()` now rejects a circular reference with "Cannot dump a circular reference", and input nested too deep for the call stack with "Cannot dump: nesting is too deep". Both used to escape as a raw `RangeError: Maximum call stack size exceeded`. No depth limit is added, so anything that dumped before still dumps. The same object may still appear under two keys. Reported by @manus-pi. ([#11](https://github.com/sunnyadn/js-toml/issues/11))
+- `dump()` now rejects a circular reference with "Cannot dump a circular reference", and input nested too deep for the call stack with "Cannot dump: nesting is too deep". Both used to escape as a raw `RangeError: Maximum call stack size exceeded`. No fixed depth limit is added. The exact depth still depends on the call stack. The same object may still appear under two keys. Reported by @manus-pi. ([#11](https://github.com/sunnyadn/js-toml/issues/11))
+
+### Security
+
+- `load()` took quadratic time to reject a string that is not closed, or that has an invalid escape or character, after many escaped quotes (`x = "\"\"\"...`): about 5 s for 100 kB. It now stops at the first character it cannot read, so the error lists only that one and says `skipped 0 characters`. Affects 0.1.0 to 2.0.2. Also fixed in 1.2.3. Reported by @gistrec. ([GHSA-g647-w4f9-6gwh](https://github.com/sunnyadn/js-toml/security/advisories/GHSA-g647-w4f9-6gwh))
 
 ## [2.0.2] - 2026-11-18
 
