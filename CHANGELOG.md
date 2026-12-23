@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.3] - 2026-12-23
+
 ### Fixed
 
 - `dump()` now rejects a circular reference with "Cannot dump a circular reference", and input nested too deep for the call stack with "Cannot dump: nesting is too deep". Both used to escape as a raw `RangeError: Maximum call stack size exceeded`. No fixed depth limit is added. The exact depth still depends on the call stack. The same object may still appear under two keys. Reported by @manus-pi. ([#11](https://github.com/sunnyadn/js-toml/issues/11))
