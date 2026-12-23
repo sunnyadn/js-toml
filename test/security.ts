@@ -124,6 +124,29 @@ describe('Security', () => {
     });
   });
 
+  describe('Rejected string full of escaped quotes (GHSA-g647-w4f9-6gwh)', () => {
+    // With lexer recovery on, the string token is tried again from every `"`
+    // and scans to the end of the input each time: over 1 s at this size.
+    const escapedQuotes = '\\"'.repeat(25_000);
+
+    it.each([
+      ['an unclosed basic string', '"', ''],
+      ['an unclosed multi-line string', '"""', ''],
+      ['a string that ends in an invalid escape', '"', '\\q"'],
+    ])('should fail fast on %s', (_, open, end) => {
+      const t0 = process.hrtime.bigint();
+      expect(() => load(`x = ${open}${escapedQuotes}${end}`)).toThrow(
+        SyntaxParseError
+      );
+      const elapsedMs = Number(process.hrtime.bigint() - t0) / 1e6;
+      expect(elapsedMs).toBeLessThan(500);
+    });
+
+    it('should still accept the same string when it is closed', () => {
+      expect(load(`x = "${escapedQuotes}"`)).toEqual({ x: '"'.repeat(25_000) });
+    });
+  });
+
   describe('Falsy-primitive duplicate-key bypass (GHSA-m34p-749j-x6m6)', () => {
     // A falsy-typed value (false, 0, 0.0, -0.0, nan, "") followed by a table,
     // dotted-key sub-table, or array-of-tables sharing the same name must be a

@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security
+
+- `load()` took quadratic time to reject a string that is not closed, or that has an invalid escape or character, after many escaped quotes (`x = "\"\"\"...`): about 5 s for 100 kB. It now stops at the first character it cannot read, so the error lists only that one and says `skipped 0 characters`. Affects 0.1.0 to 1.2.2 and 2.0.0 to 2.0.2. Also fixed in 2.0.3. Reported by @gistrec. ([GHSA-g647-w4f9-6gwh](https://github.com/sunnyadn/js-toml/security/advisories/GHSA-g647-w4f9-6gwh))
+
 ## [1.2.2] - 2026-08-04
 
 ### Security
