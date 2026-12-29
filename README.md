@@ -14,15 +14,14 @@ Support Node.js, browsers and Bun⚡️!
 
 ---
 
-## Trusted By
+## Used By
 
-`js-toml` is used by leading companies and major open-source projects, including:
+`js-toml` is used by these companies and open-source projects, among others.
 
-* **MongoDB** (in the `snooty` documentation compiler)
-* **LINE** (in `abc-user-feedback`)
-* **cargo-lambda** (in `cargo-lambda-cdk`, the CDK construct for deploying Rust on AWS Lambda)
-* **Mise** (a next-gen `asdf`)
-* **Open edX** (in over 28 packages)
+* **Stripe** (in [`@stripe/extensibility-dev-tools`](https://www.npmjs.com/package/@stripe/extensibility-dev-tools), to read Stripe CLI plugin config)
+* **Open edX** (in [Paragon](https://github.com/openedx/paragon/blob/0ef627fabbeb0b1258125e3913f380564f3b339b/tokens/style-dictionary.js#L4), its design system)
+* **cargo-lambda** (in [`cargo-lambda-cdk`](https://github.com/cargo-lambda/cargo-lambda-cdk/blob/01fd35edaf66a681ea2dcfe8c9031938701ad180/src/cargo.ts#L4), to read `Cargo.toml` files)
+* [**Mise**](https://github.com/jdx/mise/blob/adeda4b5db3c4abf6f0912b4eb00ff720f01a44c/docs/settings.data.ts#L3) (a next-gen `asdf`)
 * ... and [many more](https://github.com/sunnyadn/js-toml/network/dependents).
 
 ---
