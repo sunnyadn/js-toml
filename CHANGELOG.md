@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.4] - 2026-12-30
+
 ### Fixed
 
-- A fraction of a second with more than three digits is now truncated to milliseconds, as TOML requires. `1979-05-27T00:59:59.0300457898Z` used to load as `00:59:59.300Z` on V8 instead of `00:59:59.030Z`.
+- A date-time whose fraction of a second has ten or more digits now loads as the right time. V8 misread it, so `1979-05-27T00:59:59.0300457898Z` loaded as `00:59:59.300Z` instead of `00:59:59.030Z`. Digits past the millisecond are truncated, as TOML requires (#12).
 
 ## [2.0.3] - 2026-12-23
 
@@ -168,7 +170,9 @@ reading changes silently rather than throwing, so it should not arrive through
 - Support for Node.js, browsers, and Bun
 - ESM and CJS output formats
 
-[Unreleased]: https://github.com/sunnyadn/js-toml/compare/v2.0.2...HEAD
+[Unreleased]: https://github.com/sunnyadn/js-toml/compare/v2.0.4...HEAD
+[2.0.4]: https://github.com/sunnyadn/js-toml/compare/v2.0.3...v2.0.4
+[2.0.3]: https://github.com/sunnyadn/js-toml/compare/v2.0.2...v2.0.3
 [2.0.2]: https://github.com/sunnyadn/js-toml/compare/v2.0.1...v2.0.2
 [1.2.1]: https://github.com/sunnyadn/js-toml/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/sunnyadn/js-toml/compare/v1.1.3...v1.2.0
