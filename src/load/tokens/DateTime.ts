@@ -148,7 +148,13 @@ const invalid = (raw: string) =>
 // `Date`'s legacy parser, which a space delimiter selects, remaps years 00-99:
 // `new Date('0001-01-01 00:00:00Z')` is 2001. Canonicalizing to ISO 8601 form
 // keeps it on the spec path.
-const toIso = (value: string) => value.replace(/[t ]/, 'T').replace(/z$/, 'Z');
+// Fraction digits past the third are cut here, as TOML asks: V8 hands a long
+// fraction to its legacy parser, which reads `.0300457898` as 300ms, not 30ms.
+const toIso = (value: string) =>
+  value
+    .replace(/[t ]/, 'T')
+    .replace(/z$/, 'Z')
+    .replace(/(\.\d{3})\d+/, '$1');
 
 registerTokenInterpreter(OffsetDateTime, (raw) => {
   const value = fillSeconds(raw);
