@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A fraction of a second with more than three digits is now truncated to milliseconds, as TOML requires. `1979-05-27T00:59:59.0300457898Z` used to load as `00:59:59.300Z` on V8 instead of `00:59:59.030Z`.
+
 ## [2.0.3] - 2026-12-23
 
 ### Fixed

@@ -33,6 +33,18 @@ it('should support replacing T with space in offset date-times', () => {
   expect(result).toEqual({ odt4: new Date(Date.UTC(1979, 4, 27, 7, 32)) });
 });
 
+it('should truncate fractional seconds beyond milliseconds', () => {
+  const input = `odt = 1979-05-27T00:59:59.0300457898Z
+odt2 = 1979-05-27T00:32:00.012345678-07:00
+ldt = 1979-05-27 07:32:00.0000000001`;
+
+  expect(load(input)).toEqual({
+    odt: new Date(Date.UTC(1979, 4, 27, 0, 59, 59, 30)),
+    odt2: new Date(Date.UTC(1979, 4, 27, 7, 32, 0, 12)),
+    ldt: new Date(Date.UTC(1979, 4, 27, 7, 32, 0, 0)),
+  });
+});
+
 // A local date-time carries no offset, so the wall clock is pinned to UTC and
 // the result must not depend on where the parse runs. The mock is here to prove
 // independence: both zones have to produce the same instant.
